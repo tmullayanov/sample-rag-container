@@ -2,8 +2,12 @@
 from fastapi import FastAPI
 import uvicorn
 
+from rag.web.context_manager import lifespan
+from .rag import router as rag_router
 
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
+
+app.include_router(rag_router)
 
 
 @app.get("/")
