@@ -4,19 +4,15 @@ from langchain.vectorstores.base import VectorStore
 from langchain_chroma import Chroma
 from langchain.docstore.document import Document
 
-
 from rag.chroma_helper import check_empty
-from rag.embedding import embeddings as default_embeddings
 
 class RagService:
-
-    embeddings: Embeddings
     store: VectorStore
     
 
-    def __init__(self, filename: str, path: str, embeddings: Embeddings = default_embeddings,  *args, **kwargs) -> None:
+    def __init__(self, filename: str, path: str, embeddings: Embeddings, *args, **kwargs) -> None:
         self.embeddings = embeddings
-        self.store = self.__build_store(embeddings, filename, path)
+        self.store = self.__build_store(self.embeddings, filename, path)
 
 
     def __build_store(self, embeddings: Embeddings, filename: str, path: str) -> VectorStore:

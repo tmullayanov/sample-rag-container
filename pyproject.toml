@@ -12,12 +12,9 @@ dependencies = [
     "langchain-chroma>=0.2.6",
     "langchain-community>=0.3.31",
     "langchain-gigachat>=0.3.12",
-    "langchain-huggingface>=0.3.1",
     "langgraph>=1.0.1",
     "loguru>=0.7.3",
-    "prometheus-client>=0.24.1",
     "pydantic>=2.12.5",
     "pydantic-settings>=2.12.0",
-    "sentence-transformers>=5.2.0",
     "uvicorn>=0.40.0",
 ]
