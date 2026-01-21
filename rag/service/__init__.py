@@ -40,6 +40,5 @@ def parse_file(filename: str) -> List[Document]:
     loader = CSVLoader(file_path=filename, csv_args={
         "delimiter": ",",
         "quotechar": '"',
-        "fieldnames": ["Question", "Description", "Solution"]
     })
     return loader.load()
